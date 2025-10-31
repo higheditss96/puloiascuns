@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAFELUTZA ☕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+      .dark .vignette-container::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.6) 100%);
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      /* Custom Glassmorphism Styles for Dark Mode */
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .dark .glass-form {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 22px;
+        padding: 2rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        transition: all 0.3s ease;
+        animation: fadeIn 0.8s ease-in-out;
+      }
+      .dark .glass-form:hover {
+        border-color: rgba(255, 255, 255, 0.25);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+      }
+
+      .dark .glass-form input {
+        background: rgba(255, 255, 255, 0.07);
+        color: #EDE5D9;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        padding: 10px 14px;
+        transition: all 0.2s ease;
+        animation: fadeIn 0.8s ease-in-out;
+      }
+      .dark .glass-form input::placeholder {
+        color: rgba(237, 229, 217, 0.5);
+      }
+      .dark .glass-form input:focus {
+        border-color: #C8B39E;
+        box-shadow: 0 0 8px rgba(200, 179, 158, 0.4);
+        outline: none;
+      }
+
+      .dark .glass-form .submit-button {
+        background: linear-gradient(90deg, #4A2F1B 0%, #8B5E3C 50%, #C8B39E 100%);
+        color: #FFFDF8;
+        font-weight: 500;
+        border: none;
+        border-radius: 12px;
+        padding: 0.9rem 1.5rem;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        animation: fadeIn 0.8s ease-in-out;
+      }
+      .dark .glass-form .submit-button:not(:disabled):hover {
+        transform: scale(1.03);
+        box-shadow: 0 6px 20px rgba(139, 94, 60, 0.5);
+      }
+      .dark .glass-form .submit-button:not(:disabled):active {
+        transform: scale(0.98);
+      }
+      .dark .glass-form .submit-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    </style>
+    
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'light-bg': '#F5EFE6',
+              'light-surface': '#FFFDF8',
+              'light-text': '#2B2118',
+              'light-accent': '#6B4E33',
+              'light-border': '#E6DAC8',
+
+              // New Dark Coffee Theme
+              'dark-bg': '#6F4E37',
+              'dark-text': '#F5EFE6', // Warm beige
+              'dark-accent': '#C8B39E', // Latte cream
+              'dark-accent-focus': '#D8B273', // Amber/gold for focus
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            borderRadius: {
+              '4xl': '1.5rem', // 24px
+              'xl-12': '0.75rem', // 12px
+            },
+            boxShadow: {
+              'card-light': '0 10px 25px -5px rgba(43, 33, 24, 0.1), 0 8px 10px -6px rgba(43, 33, 24, 0.1)',
+              'card-dark': '0 8px 30px rgba(0, 0, 0, 0.6)',
+              'input-focus-dark': '0 0 10px rgba(200, 179, 158, 0.4)',
+              'button-hover-dark': '0 4px 20px rgba(200, 179, 158, 0.4)',
+            },
+            textShadow: {
+              'title-dark': '0 0 12px rgba(200, 179, 158, 0.4)',
+              'button-dark': '0 1px 2px rgba(0, 0, 0, 0.5)',
+            },
+            letterSpacing: {
+              'wide-2': '2px',
+            },
+            keyframes: {
+              steam: {
+                '0%': { transform: 'translateY(0) scaleX(1)', opacity: '0.1' },
+                '50%': { transform: 'translateY(-1rem) scaleX(1.1)', opacity: '0.2' },
+                '100%': { transform: 'translateY(-2rem) scaleX(1)', opacity: '0' },
+              },
+              'ambient-steam': {
+                '0%': { transform: 'translateY(10vh) scale(1)', opacity: '0' },
+                '20%': { opacity: '1' },
+                '80%': { opacity: '1' },
+                '100%': { transform: 'translateY(-30vh) scale(1.5)', opacity: '0' },
+              },
+              steamUp: {
+                'from': { filter: 'brightness(100%)' },
+                'to': { filter: 'brightness(115%)', transform: 'translateY(-2px)' }
+              },
+            },
+            animation: {
+              steam1: 'steam 6s ease-out infinite',
+              steam2: 'steam 8s ease-out infinite 1s',
+              steam3: 'steam 7s ease-out infinite 0.5s',
+              'ambient-steam1': 'ambient-steam 30s linear infinite',
+              'ambient-steam2': 'ambient-steam 40s linear infinite 7s',
+              'ambient-steam3': 'ambient-steam 35s linear infinite 15s',
+              'steamUp': 'steamUp 6s ease-in-out infinite alternate',
+            }
+          },
+        },
+        plugins: [
+          function({ addUtilities, theme }) {
+            const newUtilities = {}
+            Object.entries(theme('textShadow')).forEach(([key, value]) => {
+              newUtilities[`.text-shadow-${key}`] = {
+                textShadow: value
+              }
+            })
+            addUtilities(newUtilities)
+          }
+        ]
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.28.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
